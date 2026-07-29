@@ -137,7 +137,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </p>
             <p className="mt-1.5">
               Crafted by{" "}
-              <span className="font-medium text-foreground/80">Sayandeep Adhikary</span>
+              <a
+                href="https://www.linkedin.com/in/sayandeep-adhikary/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-primary hover:underline"
+              >
+                Sayandeep Adhikary
+              </a>
             </p>
           </footer>
         </main>
