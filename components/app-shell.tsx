@@ -128,7 +128,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </aside>
 
         {/* Main content */}
-        <main className="min-w-0 flex-1">{children}</main>
+        <main className="min-w-0 flex-1">
+          {children}
+          <footer className="mt-8 border-t px-4 py-6 text-center text-xs text-muted-foreground md:px-8">
+            <p>
+              An independent study aid for the Claude Certified Associate – Foundations
+              (CCAO-F) exam. Not affiliated with or endorsed by Anthropic.
+            </p>
+            <p className="mt-1.5">
+              Crafted by{" "}
+              <span className="font-medium text-foreground/80">Sayandeep Adhikary</span>
+            </p>
+          </footer>
+        </main>
       </div>
 
       {/* Mobile drawer (kept mounted to preserve scroll position) */}
