@@ -137,7 +137,7 @@ export const SITE_NAV: NavItem[] = [
     title: "Domains",
     href: "/domains",
     items: DOMAINS.map((d) => ({
-      title: `${d.number}. ${d.title}`,
+      title: d.title,
       href: `/domains/${d.slug}`,
     })),
   },
