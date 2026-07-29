@@ -139,24 +139,40 @@ export default function DomainPage({ params }: { params: { slug: string } }) {
         )}
 
         {/* Prev / next */}
-        <div className="mt-12 flex items-center justify-between gap-4 border-t pt-6">
+        <div className="mt-12 flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-stretch sm:justify-between">
           {prev ? (
-            <Button asChild variant="outline">
+            <Button
+              asChild
+              variant="outline"
+              className="h-auto w-full justify-start whitespace-normal py-3 text-left sm:w-auto sm:max-w-[48%]"
+            >
               <Link href={`/domains/${prev.slug}`}>
-                <ArrowLeft className="h-4 w-4" /> {prev.title}
+                <ArrowLeft className="h-4 w-4 shrink-0" />
+                <span className="flex flex-col">
+                  <span className="text-xs text-muted-foreground">Previous</span>
+                  <span>{prev.title}</span>
+                </span>
               </Link>
             </Button>
           ) : (
-            <span />
+            <span className="hidden sm:block" />
           )}
           {next ? (
-            <Button asChild variant="outline">
+            <Button
+              asChild
+              variant="outline"
+              className="h-auto w-full justify-end whitespace-normal py-3 text-right sm:w-auto sm:max-w-[48%]"
+            >
               <Link href={`/domains/${next.slug}`}>
-                {next.title} <ArrowRight className="h-4 w-4" />
+                <span className="flex flex-col items-end">
+                  <span className="text-xs text-muted-foreground">Next</span>
+                  <span>{next.title}</span>
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </Link>
             </Button>
           ) : (
-            <span />
+            <span className="hidden sm:block" />
           )}
         </div>
       </article>

@@ -75,13 +75,22 @@ export default function RoadmapPage() {
               </div>
               <p className="text-sm text-muted-foreground">{w.goal}</p>
             </CardHeader>
-            <CardContent className="flex flex-wrap gap-2">
+            <CardContent className="grid gap-2 sm:grid-cols-2">
               {w.domains.map((n) => {
                 const d = DOMAINS.find((x) => x.number === n)!;
                 return (
-                  <Button key={n} asChild variant="outline" size="sm">
+                  <Button
+                    key={n}
+                    asChild
+                    variant="outline"
+                    size="sm"
+                    className="h-auto w-full justify-between whitespace-normal py-2 text-left"
+                  >
                     <Link href={`/domains/${d.slug}`}>
-                      D{n}: {d.title} <ArrowRight className="h-3.5 w-3.5" />
+                      <span>
+                        D{n}: {d.title}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </Button>
                 );
